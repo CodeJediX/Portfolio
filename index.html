@@ -52,7 +52,7 @@
         }
 
         /* ========================================
-        3. PRELOADER (UPDATED)
+        3. PRELOADER
         ========================================
         */
         #preloader {
@@ -64,10 +64,10 @@
             background: var(--bg-color);
             z-index: 9999;
             display: flex;
-            flex-direction: row; /* Align wheel and text horizontally */
+            flex-direction: row; 
             align-items: center;
             justify-content: center;
-            gap: 2rem; /* Space between wheel and text */
+            gap: 2rem; 
             transition: opacity 0.75s ease-out, visibility 0.75s ease-out;
             opacity: 1;
             visibility: visible;
@@ -78,7 +78,6 @@
             visibility: hidden;
         }
 
-        /* NEW Loader Wheel */
         .loader-wheel {
             width: 40px;
             height: 40px;
@@ -101,10 +100,9 @@
             font-size: 1.5rem;
             color: var(--primary-color);
             position: relative;
-            animation: glitch-flicker 2s linear infinite; /* Reuse flicker */
+            animation: glitch-flicker 2s linear infinite;
         }
         
-        /* Simpler glitch for loader */
         .glitch-loader::before,
         .glitch-loader::after {
             content: attr(data-text);
@@ -309,6 +307,7 @@
 
         .hero-title {
             margin-bottom: 1rem;
+            transition: transform 0.1s linear; /* NEW for parallax */
         }
 
         .typing-effect {
@@ -316,6 +315,7 @@
             color: var(--text-color);
             height: 3rem; 
             margin-bottom: 2rem;
+            transition: transform 0.1s linear; /* NEW for parallax */
         }
         
         .typing-effect::after {
@@ -414,14 +414,17 @@
         .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
         .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
 
+        /* UPDATED Card for 3D Tilt */
         .card {
             background: var(--surface-glass);
             border: 1px solid var(--border-color);
             padding: 2rem;
-            transition: all 0.3s ease-in-out;
+            transition: all 0.3s ease-in-out, transform 0.1s linear; /* UPDATED transition */
             backdrop-filter: blur(5px);
             position: relative;
-            overflow: hidden; 
+            overflow: hidden;
+            transform-style: preserve-3d; /* NEW for 3D */
+            perspective: 1000px; /* NEW for 3D */
         }
 
         .card > * {
@@ -450,7 +453,7 @@
         .card:hover {
             border-color: var(--primary-color);
             box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-            transform: translateY(-5px);
+            /* transform: translateY(-5px); <-- REMOVED, now handled by JS */
         }
 
         .card:hover::before {
@@ -562,11 +565,11 @@
         #education .certs-list li { display: inline-block; margin: 0.5rem; }
 
         /* ========================================
-        9. FOOTER & "BACK TO TOP" (UPDATED)
+        9. FOOTER & "BACK TO TOP"
         ========================================
         */
         footer {
-            padding: 2.5rem 0; /* Reduced padding */
+            padding: 2.5rem 0; 
             background: var(--surface-color);
             border-top: 1px dashed var(--border-color);
             position: relative;
@@ -577,13 +580,13 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap; /* For mobile */
+            flex-wrap: wrap; 
             gap: 1.5rem;
         }
 
         .contact-links {
             display: flex;
-            justify-content: flex-end; /* Align to the right */
+            justify-content: flex-end; 
             gap: 1.5rem;
             flex-wrap: wrap;
         }
@@ -591,7 +594,7 @@
         .contact-links a {
             color: var(--text-color);
             text-decoration: none;
-            font-size: 1rem; /* Made smaller */
+            font-size: 1rem; 
             transition: all 0.3s ease;
             font-family: var(--font-mono);
         }
@@ -672,14 +675,13 @@
             .glitch { font-size: 2.5rem; }
             .glitch-loader { font-size: 1rem; }
             
-            /* Responsive preloader wheel */
             .loader-wheel {
                 width: 30px;
                 height: 30px;
                 border-width: 3px;
             }
             #preloader {
-                gap: 1.5rem; /* Reduce gap on mobile */
+                gap: 1.5rem; 
             }
 
             .typing-effect { font-size: 1.25rem; }
@@ -691,7 +693,6 @@
             #sticky-nav .container { justify-content: center; }
             #back-to-top { width: 40px; height: 40px; font-size: 1.5rem; line-height: 38px; bottom: 1rem; right: 1rem; }
             
-            /* Footer responsiveness */
             .footer-content {
                 flex-direction: column;
                 justify-content: center;
@@ -710,7 +711,8 @@
 <body>
 
     <div id="preloader">
-        <div class="loader-wheel"></div> <div class="glitch-loader" data-text="[ LOADING... ]">[ LOADING... ]</div>
+        <div class="loader-wheel"></div>
+        <div class="glitch-loader" data-text="[ LOADING... ]">[ LOADING... ]</div>
     </div>
 
     <canvas id="particle-canvas"></canvas>
@@ -960,17 +962,16 @@
         document.addEventListener('DOMContentLoaded', (event) => {
 
             /* ========================================
-            0. PRELOADER (NEW)
+            0. PRELOADER
             ========================================
             */
             (function() {
                 const preloader = document.getElementById('preloader');
                 if (!preloader) return;
                 
-                // Add a minimum time for the loader to be visible
                 setTimeout(() => {
                     preloader.classList.add('preloader-hidden');
-                }, 500); // 500ms minimum display time
+                }, 500); 
             })();
 
             /* ========================================
@@ -1074,7 +1075,7 @@
             })();
             
             /* ========================================
-            4. CARD MOUSE-FOLLOW SPOTLIGHT
+            4. CARD 3D TILT & SPOTLIGHT (UPDATED)
             ========================================
             */
             (function() {
@@ -1085,15 +1086,55 @@
                     card.addEventListener('mousemove', (e) => {
                         const rect = card.getBoundingClientRect();
                         const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top.
+                        const y = e.clientY - rect.top;
+                        
+                        // Spotlight
                         card.style.setProperty('--mouse-x', `${x}px`);
                         card.style.setProperty('--mouse-y', `${y}px`);
+
+                        // 3D Tilt (NEW)
+                        const rotateY = (x / rect.width - 0.5) * 20; // 20deg max rotation
+                        const rotateX = (y / rect.height - 0.5) * -20; // -20deg max rotation (inverted)
+                        card.style.transform = `translateY(-5px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    });
+
+                    card.addEventListener('mouseleave', (e) => { // NEW
+                        card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
                     });
                 });
             })();
 
             /* ========================================
-            5. ANIMATED PARTICLE BACKGROUND
+            5. HERO PARALLAX EFFECT (NEW)
+            ========================================
+            */
+            (function() {
+                const hero = document.getElementById('hero-top');
+                const heroTitle = document.querySelector('.hero-title');
+                const heroSubtitle = document.getElementById('typing-container');
+                if (!hero || !heroTitle || !heroSubtitle) return;
+
+                hero.addEventListener('mousemove', (e) => {
+                    const x = e.clientX;
+                    const y = e.clientY;
+                    
+                    const moveX = (x / window.innerWidth - 0.5) * -40; // Max 20px move
+                    const moveY = (y / window.innerHeight - 0.5) * -30; // Max 15px move
+
+                    // Apply with a little extra for the subtitle for more depth
+                    heroTitle.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+                    heroSubtitle.style.transform = `translate3d(${moveX * 0.7}px, ${moveY * 0.7}px, 0)`;
+                });
+
+                // Reset on leave
+                hero.addEventListener('mouseleave', (e) => {
+                    heroTitle.style.transform = 'translate3d(0, 0, 0)';
+                    heroSubtitle.style.transform = 'translate3d(0, 0, 0)';
+                });
+            })();
+
+            /* ========================================
+            6. ANIMATED PARTICLE BACKGROUND
             ========================================
             */
             (function() {
