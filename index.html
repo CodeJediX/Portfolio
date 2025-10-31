@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pamindu Karunadasa | Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================
+        1. ROOT & THEME VARIABLES
+        ========================================
+        */
+        :root {
+            --primary-color: #00ffff; /* Cyber Cyan */
+            --secondary-color: #ff00ff; /* Cyber Magenta */
+            --bg-color: #0a0a0a;
+            --surface-color: #1a1a1a;
+            --surface-glass: rgba(16, 16, 16, 0.7); /* For blurred elements */
+            --text-color: #e0e0e0;
+            --text-muted: #888888;
+            --border-color: rgba(0, 255, 255, 0.3);
+            
+            --font-pixel: 'Press Start 2P', cursive;
+            --font-mono: 'Share Tech Mono', monospace;
+        }
+
+        /* ========================================
+        2. GLOBAL RESET & BASE STYLES
+        ========================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-mono);
+            font-size: 18px;
+            line-height: 1.7;
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+        }
+
+        /* ========================================
+        3. PRELOADER (UPDATED)
+        ========================================
+        */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            flex-direction: row; /* Align wheel and text horizontally */
+            align-items: center;
+            justify-content: center;
+            gap: 2rem; /* Space between wheel and text */
+            transition: opacity 0.75s ease-out, visibility 0.75s ease-out;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #preloader.preloader-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* NEW Loader Wheel */
+        .loader-wheel {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color); /* Faint wheel track */
+            border-top-color: var(--primary-color); /* Active spinning part */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        .glitch-loader {
+            font-family: var(--font-pixel);
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            position: relative;
+            animation: glitch-flicker 2s linear infinite; /* Reuse flicker */
+        }
+        
+        /* Simpler glitch for loader */
+        .glitch-loader::before,
+        .glitch-loader::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .glitch-loader::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--secondary-color);
+            clip: rect(20px, 450px, 35px, 0);
+            animation: glitch-anim 1.5s infinite linear alternate-reverse;
+        }
+
+        .glitch-loader::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--primary-color);
+            clip: rect(30px, 450px, 45px, 0);
+            animation: glitch-anim-2 1s infinite linear alternate-reverse;
+        }
+
+        /* ========================================
+        4. CYBER/PIXEL THEME EFFECTS
+        ========================================
+        */
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; 
+            opacity: 0.5;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0) 0px,
+                rgba(0, 0, 0, 0) 1px,
+                rgba(0, 255, 255, 0.03) 2px,
+                rgba(0, 255, 255, 0.03) 3px
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+            animation: scanlines 20s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        .glitch {
+            position: relative;
+            font-size: 4.5rem;
+            font-family: var(--font-pixel);
+            color: var(--primary-color);
+            text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color);
+            letter-spacing: 3px;
+            animation: glitch-flicker 3s linear infinite;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            overflow: hidden; 
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--secondary-color);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--primary-color), 2px 2px var(--secondary-color);
+            clip: rect(85px, 450px, 140px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 40px var(--primary-color);
+            }
+            20%, 24%, 55% { text-shadow: none; }
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); } 5% { clip: rect(12px, 9999px, 60px, 0); } 10% { clip: rect(40px, 9999px, 40px, 0); } 15% { clip: rect(27px, 9999px, 54px, 0); } 20% { clip: rect(38px, 9999px, 52px, 0); } 25% { clip: rect(18px, 9999px, 50px, 0); } 30% { clip: rect(49px, 9999px, 50px, 0); } 35% { clip: rect(21px, 9999px, 30px, 0); } 40% { clip: rect(45px, 9999px, 55px, 0); } 45% { clip: rect(42px, 9999px, 14px, 0); } 50% { clip: rect(62px, 9999px, 70px, 0); } 55% { clip: rect(30px, 9999px, 35px, 0); } 60% { clip: rect(40px, 9999px, 60px, 0); } 65% { clip: rect(20px, 9999px, 70px, 0); } 70% { clip: rect(50px, 9999px, 60px, 0); } 75% { clip: rect(10px, 9999px, 30px, 0); } 80% { clip: rect(55px, 9999px, 65px, 0); } 85% { clip: rect(40px, 9999px, 45px, 0); } 90% { clip: rect(30px, 9999px, 25px, 0); } 95% { clip: rect(50px, 9999px, 45px, 0); } 100% { clip: rect(10px, 9999px, 20px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 110px, 0); } 5% { clip: rect(69px, 9999px, 100px, 0); } 10% { clip: rect(80px, 9999px, 120px, 0); } 15% { clip: rect(75px, 9999px, 90px, 0); } 20% { clip: rect(90px, 9999px, 130px, 0); } 25% { clip: rect(60px, 9999px, 100px, 0); } 30% { clip: rect(70px, 9999px, 110px, 0); } 35% { clip: rect(85px, 9999px, 95px, 0); } 40% { clip: rect(100px, 9999px, 120px, 0); } 45% { clip: rect(95px, 9999px, 115px, 0); } 50% { clip: rect(80px, 9999px, 105px, 0); } 55% { clip: rect(70px, 9999px, 90px, 0); } 60% { clip: rect(80px, 9999px, 120px, 0); } 65% { clip: rect(60px, 9999px, 100px, 0); } 70% { clip: rect(90px, 9999px, 110px, 0); } 75% { clip: rect(70px, 9999px, 95px, 0); } 80% { clip: rect(85px, 9999px, 105px, 0); } 90% { clip: rect(65px, 9999px, 90px, 0); } 95% { clip: rect(75px, 9999px, 100px, 0); } 100% { clip: rect(60px, 9999px, 120px, 0); }
+        }
+
+
+        /* ========================================
+        5. LAYOUT & NAVIGATION
+        ========================================
+        */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative; 
+            z-index: 1;
+        }
+
+        section {
+            padding: 6rem 0;
+            border-bottom: 1px dashed var(--border-color);
+            position: relative; 
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        #sticky-nav {
+            position: fixed;
+            top: -100px; /* Start hidden */
+            left: 0;
+            width: 100%;
+            background: var(--surface-glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: top 0.4s ease-in-out;
+        }
+
+        #sticky-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        #sticky-nav .nav-logo {
+            font-family: var(--font-pixel);
+            font-size: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        #sticky-nav .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        #sticky-nav .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        #sticky-nav .nav-links a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 5px var(--primary-color);
+        }
+
+        /* ========================================
+        6. HERO / HEADER
+        ========================================
+        */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            border-bottom: 1px dashed var(--border-color);
+            position: relative; 
+            z-index: 1; 
+        }
+
+        .hero-title {
+            margin-bottom: 1rem;
+        }
+
+        .typing-effect {
+            font-size: 1.75rem;
+            color: var(--text-color);
+            height: 3rem; 
+            margin-bottom: 2rem;
+        }
+        
+        .typing-effect::after {
+            content: '_';
+            color: var(--primary-color);
+            font-weight: bold;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* ========================================
+        7. REUSABLE COMPONENTS
+        ========================================
+        */
+        
+        .section-header {
+            font-family: var(--font-pixel);
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 5px var(--primary-color);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 2px;
+            position: relative;
+            cursor: default;
+            transition: transform 0.2s ease;
+        }
+
+        .section-header::before,
+        .section-header::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: all 0.3s ease;
+            text-shadow: none;
+        }
+        .section-header::before {
+            color: var(--secondary-color);
+            transform: translate(-3px, -3px);
+            z-index: -1;
+        }
+        .section-header::after {
+            color: var(--primary-color);
+            transform: translate(3px, 3px);
+            z-index: -1;
+        }
+        .section-header:hover {
+            transform: scale(1.02);
+        }
+        .section-header:hover::before,
+        .section-header:hover::after {
+            opacity: 0.7;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 20px;
+            background: transparent;
+            transition: all 0.3s ease-in-out;
+            box-shadow: inset 0 0 5px var(--primary-color), 0 0 5px var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+        .card {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            transition: all 0.3s ease-in-out;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            left: var(--mouse-x, 50%);
+            top: var(--mouse-y, 50%);
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle at center, 
+                rgba(0, 255, 255, 0.15) 0%, 
+                rgba(0, 255, 255, 0) 60%
+            );
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+
+        .card h3 {
+            color: var(--primary-color);
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .card-footer {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+        }
+
+        /* ========================================
+        8. SPECIFIC SECTIONS
+        ========================================
+        */
+        
+        #about p {
+            font-size: 1.25rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        #skills .card h3 {
+            font-size: 1.25rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        #skills .card ul { list-style: none; }
+        #skills .card li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        #skills .card li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        #projects .card p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline-item {
+            padding: 1rem 2rem;
+            padding-left: 3rem;
+            position: relative;
+            border-left: 3px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -11px;
+            top: 1.5rem;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 3px solid var(--primary-color);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover::before {
+            background: var(--primary-color);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+        .timeline-item h3 { color: var(--primary-color); font-size: 1.5rem; }
+        .timeline-item h4 { color: var(--text-color); font-size: 1.1rem; font-weight: normal; margin-bottom: 0.5rem; }
+        .timeline-item .date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+        #education .education-item { text-align: center; margin-bottom: 2rem; }
+        #education .education-item h3 { color: var(--primary-color); font-size: 1.5rem; }
+        #education .education-item p { font-size: 1.1rem; }
+        #education .certs-list { text-align: center; list-style: none; max-width: 800px; margin: 0 auto; }
+        #education .certs-list li { display: inline-block; margin: 0.5rem; }
+
+        /* ========================================
+        9. FOOTER & "BACK TO TOP" (UPDATED)
+        ========================================
+        */
+        footer {
+            padding: 2.5rem 0; /* Reduced padding */
+            background: var(--surface-color);
+            border-top: 1px dashed var(--border-color);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* For mobile */
+            gap: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: flex-end; /* Align to the right */
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1rem; /* Made smaller */
+            transition: all 0.3s ease;
+            font-family: var(--font-mono);
+        }
+
+        .contact-links a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        footer .copyright {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: left;
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--bg-color);
+            border-radius: 50%;
+            text-align: center;
+            font-size: 2rem;
+            line-height: 48px; 
+            text-decoration: none;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 0 15px var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        #back-to-top:hover {
+            background: var(--bg-color);
+            color: var(--primary-color);
+            transform: scale(1.1) translateY(-3px);
+        }
+
+        /* ========================================
+        10. SCROLL REVEAL (ENHANCED)
+        ========================================
+        */
+        .reveal {
+            opacity: 0;
+            filter: blur(5px);
+            transform: translateY(60px);
+            transition: opacity 1s ease-out, transform 0.8s ease-out, filter 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .reveal.active .card,
+        .reveal.active .timeline-item {
+            transition-delay: calc(0.15s * var(--i));
+        }
+
+        /* ========================================
+        11. RESPONSIVE DESIGN
+        ========================================
+        */
+        @media (max-width: 900px) {
+            .grid-cols-2, .grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            html {
+                font-size: 16px;
+            }
+            .glitch { font-size: 2.5rem; }
+            .glitch-loader { font-size: 1rem; }
+            
+            /* Responsive preloader wheel */
+            .loader-wheel {
+                width: 30px;
+                height: 30px;
+                border-width: 3px;
+            }
+            #preloader {
+                gap: 1.5rem; /* Reduce gap on mobile */
+            }
+
+            .typing-effect { font-size: 1.25rem; }
+            .section-header { font-size: 1.5rem; }
+            .hero-nav { flex-direction: column; gap: 1rem; }
+            .btn { width: 100%; text-align: center; }
+            .timeline-item { padding-left: 2rem; }
+            #sticky-nav .nav-logo { display: none; }
+            #sticky-nav .container { justify-content: center; }
+            #back-to-top { width: 40px; height: 40px; font-size: 1.5rem; line-height: 38px; bottom: 1rem; right: 1rem; }
+            
+            /* Footer responsiveness */
+            .footer-content {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+            }
+            .contact-links {
+                justify-content: center;
+            }
+            footer .copyright {
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-wheel"></div> <div class="glitch-loader" data-text="[ LOADING... ]">[ LOADING... ]</div>
+    </div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <nav id="sticky-nav">
+        <div class="container">
+            <a href="#hero-top" class="nav-logo">[ PAMINDU_K ]</a>
+            <div class="nav-links">
+                <a href="#about">_About</a>
+                <a href="#projects">_Projects</a>
+                <a href="#skills">_Skills</a>
+                <a href="#leadership">_Leadership</a>
+                <a href="#contact">_Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero-top">
+        <div class="hero-title">
+            <h1 class="glitch" data-text="PAMINDU KARUNADASA">PAMINDU KARUNADASA</h1>
+        </div>
+        
+        <div id="typing-container" class="typing-effect"></div>
+
+        <nav class="hero-nav">
+            <a href="#about" class="btn">_About_Me</a>
+            <a href="#projects" class="btn">_Projects</a>
+            <a href="#skills" class="btn">_Skills</a>
+            <a href="#leadership" class="btn">_Leadership</a>
+            <a href="#contact" class="btn">_Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="about" class="container reveal">
+            <h2 class="section-header" data-text="[ About_Me ]">[ About_Me ]</h2>
+            <p>
+                I am a Computer Engineering student with hands-on experience delivering software & IoT projects, organizing technical events, and leading small teams.
+            </p>
+            <p>
+                A strong communicator who bridges technical delivery and stakeholder coordination, experienced with requirements capture, task tracking, and user-centric problem solving.
+            </p>
+            <p>
+                <strong>Seeking:</strong> Intern - Project Manager to apply planning, documentation and team-coordination skills while learning industry PM frameworks.
+            </p>
+        </section>
+
+        <section id="skills" class="container reveal">
+            <h2 class="section-header" data-text="[ Core_Skillset ]">[ Core_Skillset ]</h2>
+            <div class="grid grid-cols-3">
+                <div class="card" style="--i: 1;">
+                    <h3>Project Management</h3>
+                    <ul>
+                        <li>Requirements Gathering</li>
+                        <li>Project Documentation</li>
+                        <li>Task Breakdown</li>
+                        <li>Status Reporting</li>
+                        <li>Meeting Facilitation</li>
+                        <li>Risk & Dependency ID</li>
+                    </ul>
+                </div>
+                <div class="card" style="--i: 2;">
+                    <h3>Technical / Tools</h3>
+                    <ul>
+                        <li>Python, Java, C#</li>
+                        <li>HTML/CSS, JavaScript</li>
+                        <li>Android Studio, Git</li>
+                        <li>Firebase, SQLite/Room</li>
+                        <li>Figma, VS Code</li>
+                        <li>Google Workspace</li>
+                    </ul>
+                </div>
+                <div class="card" style="--i: 3;">
+                    <h3>Methods & Soft Skills</h3>
+                    <ul>
+                        <li>Agile Mindset</li>
+                        <li>Stakeholder Communication</li>
+                        <li>Analytical Planning</li>
+                        <li>Problem Solving</li>
+                        <li>Facilitation</li>
+                        <li>Leadership & Mentoring</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="container reveal">
+            <h2 class="section-header" data-text="[ Key_Projects ]">[ Key_Projects ]</h2>
+            <div class="grid grid-cols-2">
+
+                <div class="card" style="--i: 1;">
+                    <h3>AI Model Development (AgriTech)</h3>
+                    <p>Architected a deep learning pipeline (Python/TensorFlow) for crop diagnostics using a two-stage transfer learning strategy on a ResNet50 model.</p>
+                    <div class="card-footer">
+                        <span class="tag">Python</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">AI/ML</span>
+                        <span class="tag">ResNet50</span>
+                    </div>
+                </div>
+
+                <div class="card" style="--i: 2;">
+                    <h3>Smart Waste Management Robot</h3>
+                    <p>Led hardware project architecture for an indoor waste-sorting robot. Defined functional requirements, coordinated firmware/hardware integration, and wrote test plans.</p>
+                    <div class="card-footer">
+                        <span class="tag">IoT</span>
+                        <span class="tag">Arduino</span>
+                        <span class="tag">Hardware</span>
+                        <span class="tag">Sensors</span>
+                    </div>
+                </div>
+
+                <div class="card" style="--i: 3;">
+                    <h3>Grocery Management System</h3>
+                    <p>Led scope definition and milestone planning for a full-stack retail platform. Delivered role-based dashboards, inventory CRUD, and POS workflows.</p>
+                    <div class="card-footer">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">Web-Based</span>
+                        <span class="tag">Full-Stack</span>
+                    </div>
+                </div>
+
+                <div class="card" style="--i: 4;">
+                    <h3>Android To-Do List App</h3>
+                    <p>Owned product requirements, UI wireframes, and sprint planning for an offline-first task app with cloud sync. Ran beta rollout and collected user feedback.</p>
+                    <div class="card-footer">
+                        <span class="tag">Android Studio</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Room DB</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+                
+                <div class="card" style="--i: 5;">
+                    <h3>Hotel Management System</h3>
+                    <p>Scoped user stories and UI flows for a C# / SQLite desktop app. Managed acceptance criteria, iterative releases, and documentation.</p>
+                    <div class="card-footer">
+                        <span class="tag">C#</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">Desktop App</span>
+                    </div>
+                </div>
+
+                <div class="card" style="--i: 6;">
+                    <h3>Car Rental System</h3>
+                    <p>Created product requirements and prioritized features for an online booking system. Coordinated frontend/backend work and implemented validation rules.</p>
+                    <div class="card-footer">
+                        <span class="tag">Web-Based</span>
+                        <span class="tag">Requirements</span>
+                        <span class="tag">CI/CD</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="experience" class="container reveal">
+            <h2 class="section-header" data-text="[ Professional_Experience ]">[ Professional_Experience ]</h2>
+            <div class="timeline">
+                <div class="timeline-item" style="--i: 1;">
+                    <h3>Intern</h3>
+                    <h4>Sampath Bank PLC (Head Office)</h4>
+                    <div class="date">Jun 2023 - Feb 2024 (9 months)</div>
+                    <p>Gained hands-on experience in a corporate IT environment, contributing to banking operations and support systems.</p>
+                </div>
+                <div class="timeline-item" style="--i: 2;">
+                    <h3>Founder</h3>
+                    <h4>Infinity (company)</h4>
+                    <div class="date">Co-founder</div>
+                    <p>Co-founded a small systems & design company providing web, software, and CAD services. Responsible for client communications and project scoping.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="leadership" class="container reveal">
+            <h2 class="section-header" data-text="[ Leadership_&_Volunteering ]">[ Leadership_&_Volunteering ]</h2>
+            <div class="timeline">
+                <div class="timeline-item" style="--i: 1;">
+                    <h3>Chair - Legacy Link (2025)</h3>
+                    <h4>KDU BCS</h4>
+                    <p>Oversaw end-to-end event delivery, stakeholder coordination, and volunteer management for a campus-wide initiative.</p>
+                </div>
+                <div class="timeline-item" style="--i: 2;">
+                    <h3>Chair - Memento (2024)</h3>
+                    <p>Led event planning, coordinated workshops and cross-functional teams (PR & Secretary), and produced post-event acknowledgement plans.</p>
+                </div>
+                <div class="timeline-item" style="--i: 3;">
+                    <h3>Program Lead - Membership Development</h3>
+                    <h4>KDU IEEE Student Branch (2025)</h4>
+                    <p>Led membership outreach, onboarding workflows, KPI tracking and volunteer training to increase engagement.</p>
+                </div>
+                <div class="timeline-item" style="--i: 4;">
+                    <h3>Main Designer - Spark (2025) & Genisiz (2025)</h3>
+                    <h4>KDU ERIC Club</h4>
+                    <p>Designed event branding, promotional assets, and presentation materials; collaborated with program leads to align design with objectives.</p>
+                </div>
+                <div class="timeline-item" style="--i: 5;">
+                    <h3>Session In-Charge - Step to Industry (2024)</h3>
+                    <h4>IEEE Student Branch</h4>
+                    <p>Organized session logistics, coordinated speakers and volunteers, managed timing and technical setup.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="container reveal">
+            <h2 class="section-header" data-text="[ Education_&_Certs ]">[ Education_&_Certs ]</h2>
+            <div class="education-item" style="--i: 1;">
+                <h3>BSc (Hons) - Computer Engineering</h3>
+                <p>General Sir John Kotelawala Defence University (KDU) - Currently Enrolled</p>
+            </div>
+            
+            <h3 class="section-header" style="font-size: 1.5rem; margin-top: 4rem; margin-bottom: 2rem;" data-text="[ Certs_&_Achievements ]">[ Certs_&_Achievements ]</h3>
+            
+            <ul class="certs-list" style="--i: 2;">
+                <li><span class="tag">Arduino Automation & Robotics</span></li>
+                <li><span class="tag">Introduction to IoT (Cisco)</span></li>
+                <li><span class="tag">Computer Hardware (Cisco)</span></li>
+                <li><span class="tag">Python for Beginners (UoM)</span></li>
+                <li><span class="tag">Web Design for Beginners (UoM)</span></li>
+                <li><span class="tag">2nd Runners Up - AI & ML Competition (KDU)</span></li>
+                <li><span class="tag">Top 10 Finalists - Pixel Wave Designation (KDU)</span></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <p class="copyright">
+                Based in Colombo, Sri Lanka.<br>
+                &copy; 2025 Pamindu Karunadasa.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:pamindu39@gmail.com">_Email</a>
+                <a href="https://www.linkedin.com/in/pamindu-karunadasa" target="_blank">_LinkedIn</a>
+                <a href="tel:+94724401111">_Phone</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#hero-top" id="back-to-top">^</a>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+
+            /* ========================================
+            0. PRELOADER (NEW)
+            ========================================
+            */
+            (function() {
+                const preloader = document.getElementById('preloader');
+                if (!preloader) return;
+                
+                // Add a minimum time for the loader to be visible
+                setTimeout(() => {
+                    preloader.classList.add('preloader-hidden');
+                }, 500); // 500ms minimum display time
+            })();
+
+            /* ========================================
+            1. TYPING & DELETING EFFECT
+            ========================================
+            */
+            (function() {
+                const titles = [
+                    "Project-focused Computer Engineer",
+                    "Tech + PM Hybrid",
+                    "Software & IoT Developer",
+                    "Team Leader & Organizer"
+                ];
+                let titleIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+                const typingElement = document.getElementById('typing-container');
+                const typeSpeed = 100;
+                const deleteSpeed = 50;
+                const delayBetweenTitles = 1500;
+
+                function type() {
+                    if (!typingElement) return;
+                    const currentTitle = titles[titleIndex];
+                    
+                    if (isDeleting) {
+                        typingElement.textContent = currentTitle.substring(0, charIndex - 1);
+                        charIndex--;
+                        if (charIndex === 0) {
+                            isDeleting = false;
+                            titleIndex = (titleIndex + 1) % titles.length;
+                            setTimeout(type, 500);
+                        } else {
+                            setTimeout(type, deleteSpeed);
+                        }
+                    } else {
+                        typingElement.textContent = currentTitle.substring(0, charIndex + 1);
+                        charIndex++;
+                        if (charIndex === currentTitle.length) {
+                            isDeleting = true;
+                            setTimeout(type, delayBetweenTitles);
+                        } else {
+                            setTimeout(type, typeSpeed);
+                        }
+                    }
+                }
+                setTimeout(type, 250);
+            })();
+
+            /* ========================================
+            2. SCROLL REVEAL ANIMATION
+            ========================================
+            */
+            (function() {
+                const revealElements = document.querySelectorAll('.reveal');
+                if (revealElements.length === 0) return;
+
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            const children = entry.target.querySelectorAll('.card, .timeline-item');
+                            children.forEach((child, index) => {
+                                child.style.setProperty('--i', index);
+                            });
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                revealElements.forEach(el => {
+                    revealObserver.observe(el);
+                });
+            })();
+
+            /* ========================================
+            3. STICKY NAV & BACK-TO-TOP BUTTON
+            ========================================
+            */
+            (function() {
+                const stickyNav = document.getElementById('sticky-nav');
+                const backToTopBtn = document.getElementById('back-to-top');
+                const heroSection = document.getElementById('hero-top');
+                if (!stickyNav || !backToTopBtn || !heroSection) return;
+                
+                const heroHeight = heroSection.offsetHeight;
+
+                function scrollHandler() {
+                    const scrollPos = window.scrollY;
+                    if (scrollPos > heroHeight) {
+                        stickyNav.style.top = '0';
+                        backToTopBtn.style.opacity = '1';
+                        backToTopBtn.style.pointerEvents = 'auto';
+                    } else {
+                        stickyNav.style.top = '-100px';
+                        backToTopBtn.style.opacity = '0';
+                        backToTopBtn.style.pointerEvents = 'none';
+                    }
+                }
+                window.addEventListener('scroll', scrollHandler, { passive: true });
+            })();
+            
+            /* ========================================
+            4. CARD MOUSE-FOLLOW SPOTLIGHT
+            ========================================
+            */
+            (function() {
+                const cards = document.querySelectorAll('.card');
+                if (cards.length === 0) return;
+
+                cards.forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top.
+                        card.style.setProperty('--mouse-x', `${x}px`);
+                        card.style.setProperty('--mouse-y', `${y}px`);
+                    });
+                });
+            })();
+
+            /* ========================================
+            5. ANIMATED PARTICLE BACKGROUND
+            ========================================
+            */
+            (function() {
+                const canvas = document.getElementById('particle-canvas');
+                if (!canvas) return;
+
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+                const particleCount = 70;
+                const particleColor = 'rgba(0, 255, 255, 0.7)';
+                const lineColor = 'rgba(0, 255, 255, 0.1)';
+
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * canvas.height;
+                        this.size = Math.random() * 2 + 1;
+                        this.speedX = (Math.random() * 1 - 0.5) * 0.5;
+                        this.speedY = (Math.random() * 1 - 0.5) * 0.5;
+                    }
+                    update() {
+                        if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                        if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+                        this.x += this.speedX;
+                        this.y += this.speedY;
+                    }
+                    draw() {
+                        ctx.fillStyle = particleColor;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                function initParticles() {
+                    particles = [];
+                    for (let i = 0; i < particleCount; i++) {
+                        particles.push(new Particle());
+                    }
+                }
+                initParticles();
+
+                function connectParticles() {
+                    for (let a = 0; a < particles.length; a++) {
+                        for (let b = a + 1; b < particles.length; b++) {
+                            const dx = particles[a].x - particles[b].x;
+                            const dy = particles[a].y - particles[b].y;
+                            const distance = Math.sqrt(dx * dx + dy * dy);
+
+                            if (distance < 150) {
+                                ctx.strokeStyle = lineColor;
+                                ctx.lineWidth = 0.5;
+                                ctx.beginPath();
+                                ctx.moveTo(particles[a].x, particles[a].y);
+                                ctx.lineTo(particles[b].x, particles[b].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                }
+
+                function animate() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach(p => {
+                        p.update();
+                        p.draw();
+                    });
+                    connectParticles();
+                    requestAnimationFrame(animate);
+                }
+                animate();
+            })();
+
+        });
+    </script>
+
+</body>
+</html>
